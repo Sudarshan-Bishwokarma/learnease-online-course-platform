@@ -1,0 +1,228 @@
+
+.user-profile-container {
+  margin-left: 500px;
+  max-width: 400px; /* optional, limits card width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.user-profile-container h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 700;
+  text-align: center;
+}
+
+.user-profile-container h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Profile Card */
+.profile-card {
+  width: 400px;
+  max-width: 90%;
+  padding: 20px 25px;
+  background: #fff;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.profile-card p {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #555;
+}
+
+.profile-card strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Edit Profile Button */
+.user-editprofile {
+  margin-top: 25px;
+}
+
+.user-editprofile button {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+
+.user-editprofile button:hover {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .user-profile-container {
+    margin-left: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-profile-container {
+    margin-left: 20px;
+    margin-top: 80px;
+  }
+
+  .profile-card {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .user-editprofile button {
+    padding: 10px 24px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-profile-container {
+    margin-left: 10px;
+    margin-top: 60px;
+  }
+
+  .profile-card {
+    padding: 12px;
+  }
+
+  .profile-card p {
+    font-size: 14px;
+  }
+
+  .user-editprofile button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+}
+
+
+.user-edit-profile {
+  margin-top: 100px;
+  margin-left: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center content horizontally */
+  width: 400px;
+  padding: 25px;
+  background-color: #f9f9f9;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.user-edit-profile h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 700;
+  position: relative;
+}
+
+.user-edit-profile h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.profile-form {
+  width: 100%;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.profile-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #1f2937;
+}
+
+.profile-form input {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+}
+
+.password-input span:hover {
+  color: #000;
+}
+
+.profile-edit-btn {
+  background-color: #3b82f6;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.profile-edit-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  transform: translateY(-2px);
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 18px;
+  color: #555;
+}

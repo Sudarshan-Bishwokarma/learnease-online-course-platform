@@ -1,0 +1,2045 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------------- Header ---------------- */
+.admin-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: white;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.admin-header .logo img {
+  height: 60px;
+}
+
+.admin-header ul {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.admin-header ul li a {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.admin-header ul li a:hover {
+  color: #2563eb;
+}
+
+/* Hamburger only on mobile */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Mobile menu */
+.admin-header ul.mobile-visible {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 10px 0;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+/* ---------------- Sidebar ---------------- */
+.admin-sidebar {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  width: 220px;
+  height: calc(100% - 100px);
+  background-color: #1f2937;
+  padding-top: 20px;
+}
+
+.admin-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-sidebar li {
+  margin-bottom: 10px;
+  padding-left: 20px;
+}
+
+.admin-sidebar a {
+  display: block;
+  padding: 12px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.admin-sidebar a:hover {
+  background-color: #374151;
+}
+
+.admin-sidebar .active-link {
+  background-color: #2563eb;
+}
+
+/* ---------------- Dashboard ---------------- */
+.admin-dashboard {
+  position: relative;
+  margin-top: 100px; /* below header */
+  margin-left: 220px; /* sidebar width */
+  padding: 20px 50px;
+}
+
+/* Add Course Button */
+.top-right-button {
+  position: fixed;
+  top: 150px;   /* right below header */
+  right: 60px;  /* right corner */
+  padding: 10px 20px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.top-right-button:hover {
+  background-color: #333;
+}
+
+/* Paragraph under button */
+.project-description {
+  margin-top: 30px;
+  max-width: 800px;
+  color: #4b5563;
+  
+}
+
+/* ---------------- Responsive ---------------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .admin-sidebar { width: 180px; }
+  .admin-dashboard { margin-left: 180px; padding: 15px 20px; }
+  .top-right-button { right: 20px; }
+}
+
+/* Small tablets / landscape phones */
+@media (max-width: 768px) {
+  .admin-sidebar { display: none; }
+  .admin-dashboard { margin-left: 0; padding: 15px 20px; }
+  .top-right-button {
+    position: relative;
+    width: 100%;
+    max-width: 250px;
+    margin: 10px auto;
+    text-align: center;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 576px) {
+  .menu-toggle { display: block; }
+  .admin-header ul { display: none; } /* hide links initially on mobile */
+  .admin-header ul.mobile-visible { display: flex; }
+  .top-right-button {
+    max-width: 220px;
+    padding: 8px 12px;
+    font-size: 14px;
+    margin: 5px auto 10px;
+  }
+  .project-description {
+    margin-top: 20px;
+    padding: 0 10px;
+    text-align: center;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 430px) {
+  .admin-dashboard { margin-top: 100px; padding: 8px 10px; }
+  .admin-dashboard h1 { font-size: 1.4rem; margin-bottom: 10px; }
+  .top-right-button { max-width: 200px; padding: 6px 10px; font-size: 13px; }
+  .project-description { margin: 10px auto; padding: 0 8px; text-align: center; }
+}
+
+/* iPhone 14 Pro Max specific adjustments */
+@media (max-width: 430px) and (max-height: 932px) {
+  .admin-header {
+    height: 80px;
+    padding: 0 15px;
+  }
+  
+  .admin-header .logo img {
+    height: 45px;
+  }
+  
+  .menu-toggle {
+    font-size: 24px;
+  }
+  
+  .admin-header ul.mobile-visible {
+    top: 80px;
+  }
+  
+  .admin-sidebar {
+    top: 80px;
+    height: calc(100% - 80px);
+  }
+  
+  .admin-dashboard {
+    margin-top: 80px;
+  }
+  
+  .top-right-button {
+    top: 90px;
+  }
+}
+
+/* Small mobile devices (iPhone SE, etc.) */
+@media (max-width: 320px) {
+  .admin-header {
+    padding: 0 10px;
+  }
+  
+  .admin-header .logo img {
+    height: 40px;
+  }
+  
+  .admin-dashboard {
+    padding: 5px 8px;
+  }
+  
+  .admin-dashboard h1 {
+    font-size: 1.2rem;
+  }
+  
+  .top-right-button {
+    max-width: 180px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  
+  .project-description {
+    font-size: 14px;
+  }
+}
+
+/* JavaScript helper classes */
+.sidebar-mobile-visible {
+  display: block !important;
+  width: 70% !important;
+  z-index: 1001 !important;
+}
+
+.overlay-visible {
+  display: block !important;
+  position: fixed !important;
+  top: 100px !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0,0,0,0.5) !important;
+  z-index: 1000 !important;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    display: none;
+    position: fixed;
+    top: 100px;
+    left: -220px;
+    width: 220px;
+    height: calc(100% - 100px);
+    transition: left 0.3s ease;
+  }
+  
+  .admin-sidebar.sidebar-mobile-visible {
+    left: 0;
+  }
+  
+  .overlay-visible {
+    top: 100px;
+  }
+}
+   /************************************* Adminl All Courses***************************************/
+/* Wrapper for ManageCourses page */
+.manage-courses-wrapper {
+  width: auto;
+margin-top: 150px;
+  margin-left: 430px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+}
+
+/* Add Course button at top-right corner of the page */
+.manage-add-course {
+  position: absolute;   /* positions relative to the page */
+  top: 150px;           /* distance from top (adjust based on header) */
+  right: 50px;          /* distance from right edge */
+  z-index: 1000;        /* ensures it appears above other content */
+}
+
+.manage-add-course a {
+  text-decoration: none;
+  background-color: black;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.manage-add-course a:hover {
+  background-color: #096dd9;
+}
+
+
+/* Table styling */
+.manage-course-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.manage-course-table th,
+.manage-course-table td {
+  padding: 14px 25px;
+  text-align: center;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.manage-course-table th {
+  background-color: white;
+  font-weight: 600;
+}
+
+/* Hover effect for rows */
+.manage-course-table tr:hover {
+  background-color: #fafafa;
+  transition: 0.3s;
+}
+
+/* Action buttons container in table */
+.manage-courses-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Buttons inside table */
+.manage-courses-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Button colors */
+.manage-courses-btn.view {
+  background-color: #3b82f6;
+}
+
+.manage-courses-btn.view:hover {
+  background-color: #2563eb;
+}
+
+.manage-courses-btn.edit {
+  background-color: #10b981;
+}
+
+.manage-courses-btn.edit:hover {
+  background-color: #059669;
+}
+
+.manage-courses-btn.delete {
+  background-color: #ef4444;
+}
+
+.manage-courses-btn.delete:hover {
+  background-color: #dc2626;
+}
+/* Responsive design for tablets and smaller screens */
+@media (max-width: 1200px) {
+  .manage-courses-wrapper {
+    margin-left: 300px; /* reduce left margin */
+    padding: 15px;
+  }
+
+  .manage-add-course {
+    top: 130px;
+    right: 30px;
+  }
+}
+
+@media (max-width: 992px) {
+  .manage-courses-wrapper {
+    margin-left: 200px;
+    padding: 15px;
+  }
+
+  .manage-add-course {
+    top: 120px;
+    right: 20px;
+  }
+
+  .manage-course-table th,
+  .manage-course-table td {
+    padding: 10px 12px;
+  }
+
+  .manage-courses-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .manage-courses-wrapper {
+    margin-left: 50px; /* almost full width */
+    padding: 10px;
+  }
+
+  .manage-add-course {
+    position: static; /* button moves with content */
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .manage-course-table th,
+  .manage-course-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .manage-courses-actions {
+    flex-direction: column; /* stack buttons vertically */
+    gap: 5px;
+  }
+}
+
+@media (max-width: 576px) {
+  .manage-courses-wrapper {
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 8px;
+  }
+
+  .manage-course-table {
+    font-size: 12px;
+  }
+
+  .manage-courses-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+
+/******************************* Admin View Course Details ***********************************/
+.view-course-details {
+  position: absolute;
+  top: 120px;                        /* slightly below header */
+  left: 380px;                       /* space for sidebar */
+  right: 100px;                       
+  padding: 30px 25px;
+  background-color: #ffffff;          /* white background */
+  border: 1px solid #e5e7eb;         /* subtle border */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;                /* center content */
+  gap: 20px;
+  max-height: 80vh;                   /* smaller height */
+  overflow-y: auto;                   /* scroll if content exceeds */
+  text-align: center;
+}
+
+/* Course Title */
+.view-course-details h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 8px;
+}
+
+/* Category & Description */
+.view-course-details p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4b5563;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Subheadings (Videos, PDFs) */
+.view-course-details h2 {
+  font-size: 20px;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 4px;
+  display: inline-block;
+}
+
+/* Lists for Videos & PDFs */
+.view-course-details ul {
+  list-style: none;                  
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* List items styled as cards */
+.view-course-details li {
+  padding: 12px 15px;
+  background-color: #ffffff;          /* white list items */
+  border: 1px solid #e5e7eb;         /* subtle border */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.view-course-details li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Links inside lists */
+.view-course-details a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.view-course-details a:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .view-course-details {
+    left: 220px;
+    max-width: calc(100% - 240px);
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-course-details {
+    left: 20px;
+    right: 20px;
+    max-width: calc(100% - 40px);
+    padding: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  .view-course-details {
+    top: 100px;
+    left: 10px;
+    right: 10px;
+    padding: 15px;
+  }
+
+  .view-course-details h1 {
+    font-size: 24px;
+  }
+
+  .view-course-details h2 {
+    font-size: 18px;
+  }
+
+  .view-course-details p,
+  .view-course-details li {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+}
+
+
+/**************************Manage Students************************************/
+
+
+/* ---------------- Manage Students Wrapper ---------------- */
+.manage-students {
+  width: auto;
+  margin-top: 70px;
+  margin-left: 430px; /* space for sidebar */
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading centered with black color */
+.manage-students h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000; /* changed from blue to black */
+}
+
+/* Table Styling */
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.students-table th,
+.students-table td {
+  padding: 14px 25px;
+  text-align: center;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+}
+
+.students-table th {
+  background-color: white;
+  font-weight: 600;
+}
+
+/* Hover effect for rows */
+.students-table tr:hover {
+  background-color: #fafafa;
+  transition: 0.3s;
+}
+
+/* Action buttons container in table */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Buttons inside table */
+.btn-manage, .btn-enroll {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Button colors */
+.btn-manage {
+  background-color: #ef4444;
+}
+
+.btn-manage:hover {
+  background-color: #dc2626;
+}
+
+.btn-enroll {
+  background-color: #3b82f6;
+}
+
+.btn-enroll:hover {
+  background-color: #2563eb;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1200px) {
+  .manage-students { margin-left: 300px; padding: 15px; }
+  .students-table th, .students-table td { padding: 12px 15px; }
+  .btn-manage, .btn-enroll { padding: 5px 12px; font-size: 13px; }
+}
+
+@media (max-width: 992px) {
+  .manage-students { margin-left: 200px; padding: 15px; }
+  .students-table th, .students-table td { padding: 10px 12px; font-size: 12px; }
+  .btn-manage, .btn-enroll { padding: 5px 10px; font-size: 12px; }
+}
+
+@media (max-width: 768px) {
+  .manage-students { margin-left: 50px; padding: 10px; }
+  .students-table th, .students-table td { padding: 8px 10px; font-size: 13px; }
+  .action-buttons { flex-direction: column; gap: 5px; }
+}
+
+@media (max-width: 576px) {
+  .manage-students { margin-left: 10px; margin-right: 10px; padding: 8px; }
+  .students-table { font-size: 12px; }
+  .btn-manage, .btn-enroll { padding: 4px 8px; font-size: 11px; }
+}
+
+
+
+/*-------------------------------Admin - View Enrolled Courses----------------------------*/
+/* Container for the student enrolls page */
+/* ----------------- Container for Student Enrolls Page ----------------- */
+.student-enrolls {
+  margin-top: 130px;       /* space for header */
+  padding-left: 400px;     /* space for sidebar */
+  padding-right: 20px;
+  padding-top: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* centers heading and course grid */
+  box-sizing: border-box;
+}
+
+/* ----------------- Page Heading ----------------- */
+.-student-enroll-heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+/* ----------------- Grid / Flex Container for Courses ----------------- */
+.-student-course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;   /* centers all cards horizontally */
+  width: 100%;
+  max-width: 1200px;        /* optional max width for large screens */
+}
+
+/* ----------------- Individual Course Card ----------------- */
+.course-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ----------------- Course Text ----------------- */
+.course-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.course-category {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.course-description {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* ----------------- Section Titles inside Card ----------------- */
+.section-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+/* ----------------- Lists for Videos / PDFs ----------------- */
+.course-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.course-list li {
+  margin-bottom: 5px;
+}
+
+.course-list li a {
+  text-decoration: none;
+  color: #007bff;
+  transition: color 0.2s;
+}
+
+.course-list li a:hover {
+  color: #0056b3;
+}
+
+
+
+
+
+/* ----------------- Responsive Adjustments ----------------- */
+@media screen and (max-width: 1200px) {
+  .student-enrolls {
+    padding-left: 250px; /* smaller sidebar width */
+    margin-top: 120px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .student-enrolls {
+    padding-left: 200px;
+    margin-top: 120px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .student-enrolls {
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 100px;
+  }
+
+  .-student-enroll-heading {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .course-card {
+    padding: 15px;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .-student-enroll-heading {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .course-card {
+    padding: 12px;
+    max-width: 100%;
+  }
+}
+
+/*-----------------------------Admin -profile----------------------------*/
+/* Container styling */
+.profile-container {
+  margin: 150px 50px 50px 470px; /* adjust left for sidebar */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-container h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* Profile card */
+.profile-card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.profile-image-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #2563eb;
+}
+
+.profile-card p {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Edit button */
+.editprofile-btn button {
+  background-color: #2563eb !important; /* primary blue */
+  color: #fff !important; /* text color */
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.editprofile-btn button:hover {
+  background-color: #1d4ed8 !important; /* darker blue on hover */
+  transform: translateY(-2px);
+}
+
+
+/* Responsive styling */
+@media (max-width: 992px) {
+  .profile-container {
+    margin-left: 150px;
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 100px;
+  }
+
+  .profile-card {
+    padding: 25px;
+  }
+
+  .profile-image {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 576px) {
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .editprofile-btn button {
+    width: 100%; /* button expands full width on small screens */
+  }
+}
+
+
+/****************************Edit Admin Profile************************************/
+.admin-edit-profile {
+  margin-top: 100px;
+  margin-left: 530px;
+  width: 400px;
+  padding: 25px;
+  background-color: #f9f9f9;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.profile-form {
+  margin-bottom: 20px;
+  position: relative;
+  
+}
+
+.profile-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.profile-form input {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+}
+
+.password-input span:hover {
+  color: #000;
+}
+
+.profile-edit-btn {
+  background-color: #007bff;
+  color: white;
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.profile-edit-btn:hover {
+  background-color: #0056b3;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+/***********************************User Header******************************* */
+
+  .user-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: white;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  color: black;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.user-logo img {
+  height: 60px;
+}
+
+.user-nav-links {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.user-nav-links li a {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s;
+}
+
+.user-nav-links li a:hover {
+  color: #2563eb;
+}
+
+/* Notification styles */
+.notification-wrapper { position: relative; }
+.notification-bell {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+.notification-dropdown {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 250px;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  z-index: 1000;
+}
+.notification-item { padding: 8px; border-bottom: 1px solid #eee; font-size: 14px; }
+.notification-item:last-child { border-bottom: none; }
+.notification-dropdown button {
+  width: 100%; margin-top: 5px; padding: 5px; cursor: pointer;
+  background-color: #007bff; color: white; border: none; border-radius: 3px;
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.hamburger-menu span {
+  display: block;
+  height: 3px;
+  background-color: black;
+  border-radius: 2px;
+}
+
+/* Responsive for mobile */
+@media (max-width: 480px) {
+  .hamburger-menu { display: flex; }
+  .user-nav-links { 
+    display: none; 
+    flex-direction: column; 
+    width: 100%; 
+    gap: 10px; 
+    margin-top: 10px;
+  }
+  .user-nav-links.active { display: flex; }
+}
+
+/***********************************User Sidebar******************************* */
+/* Sidebar */
+.user-sidebar {
+  position: fixed;
+  top: 100px; /* start below the header */
+  left: 0;
+  height: calc(100% - 100px); /* full height minus header */
+  width: 220px;
+  background-color: #1f2937; /* dark gray/blue */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  z-index: 999; /* below header */
+  padding-top: 0; /* remove extra padding */
+}
+
+/* Sidebar list */
+.user-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Sidebar items */
+.user-sidebar li {
+  margin-bottom:5px;
+}
+
+/* Sidebar links */
+.user-sidebar a {
+  display: block;
+  padding: 20px 20px;
+  color: white !important; /* ensure visibility */
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  border-radius: 6px;
+}
+
+/* Hover effect */
+.user-sidebar a:hover {
+  background-color: #374151;
+}
+
+/* Active link */
+.user-sidebar .active-link {
+  background-color: #2563eb;
+  color: white;
+}
+/* Tablets (≤ 1024px) */
+@media (max-width: 1024px) {
+  .home-container {
+    margin-left: 180px; /* slightly smaller sidebar space */
+    margin-top: 70px;
+    padding: 15px;
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  .user-sidebar {
+    width: 60px; /* collapse sidebar to icons only */
+  }
+
+  .user-sidebar a {
+    padding: 15px 10px; /* smaller padding */
+    text-align: center;
+    font-size: 0; /* hide text */
+  }
+
+  .user-sidebar a::after {
+    content: attr(data-tooltip); /* show tooltip text instead */
+    display: block;
+    font-size: 12px;
+    color: white;
+  }
+
+  .home-container {
+    margin-left: 60px; /* adjust for collapsed sidebar */
+    margin-top: 70px;
+    padding: 15px;
+  }
+}
+
+/* Small Mobile (≤ 480px) */
+@media (max-width: 480px) {
+  .user-sidebar {
+    display: none; /* hide sidebar completely */
+  }
+
+  .home-container {
+    margin-left: 0; /* full width */
+    margin-top: 70px;
+    padding: 15px;
+  }
+}
+
+
+
+/*****************************Login Form *************************/
+/* Container for the login form */
+.login-form {
+  width: 350px;
+  margin-left: 530px;
+  padding: 30px 25px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+}
+
+/* Individual input containers */
+.email-form, .password-form {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Labels */
+.login-form label {
+  text-align: center;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* Inputs */
+.login-form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #3b82f6; /* blue color on focus */
+  outline: none;
+}
+
+/* Login button */
+.login-button button {
+  width: 100%;
+  padding: 12px;
+    background-color: #3b82f6; /* blue */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-button button:hover {
+  background-color: #2563eb; /* darker blue on hover */
+}
+
+/* Error messages (optional) */
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+/**********************************************Sign Up************************************************/
+/* Container to center the card */
+.sign-up {
+  width: 350px;
+  margin-top: 100px;
+  margin-left: 530px  ;
+  padding: 30px 25px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* Form heading */
+.sign-up h2 {
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Individual input fields */
+.sign-form {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.sign-form label {
+  text-align: ;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #444;
+}
+
+.sign-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.sign-form input:focus {
+  border-color: #3b82f6; /* blue outline on focus */
+  box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+}
+
+/* Error messages */
+.sign-form p {
+  color: #e53e3e;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Button styling */
+.sign-button {
+  margin-top: 20px;
+}
+
+.sign-button button {
+  width: 100%;
+  padding: 12px;
+  padding: 12px;
+  background-color: #3b82f6; /* bright blue */
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.sign-button button:hover {
+  background-color: #2563eb; /* darker blue on hover */
+  transform: translateY(-2px);
+}
+
+
+/*********************************** Container for  user view all courses******************************* */
+.view-user-courses {
+  margin-top: 130px;       /* space from header */
+  margin-left: 430px;  
+  margin-right: 150px; 
+  margin-bottom: 40px;
+     /* space for sidebar on desktop */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  transition: margin-left 0.3s;
+}
+
+/* Heading style */
+.view-user-courses h1 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #1f2937;
+}
+
+/* Category filter */
+.category-filter {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Grid of courses */
+.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* center the cards */
+  gap: 20px;               /* space between cards */
+}
+
+/* Single course card */
+.course-card {
+  flex: 1 1 300px;      /* grow/shrink with min width 300px */
+  max-width: 320px;     /* prevent too wide cards */
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Headings inside card */
+.course-card h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.course-card p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Videos & PDFs lists */
+.course-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.course-card ul li {
+  background-color: #f3f4f6;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.course-card button {
+  display: block;            /* ensures button behaves as a block */
+  margin: 15px auto 0;       /* centers button horizontally */
+  width: 140px;              /* fixed width for all buttons */
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 0;           /* vertical padding only */
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;        /* center the text inside */
+  transition: all 0.2s ease;
+}
+
+.course-card button:hover {
+  background-color: #0056b3; /* hover effect */
+  transform: translateY(-2px);
+}
+
+.course-card button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .view-user-courses {
+    margin-left: 250px; /* smaller sidebar */
+  }
+}
+
+@media (max-width: 768px) {
+  .view-user-courses {
+    margin-left: 20px;  /* remove sidebar for mobile */
+    margin-top: 100px;
+    max-width: 95%;
+  }
+
+  .course-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-user-courses {
+    margin-left: 10px;
+    margin-top: 80px;
+  }
+
+  .course-card {
+    padding: 14px;
+  }
+
+  .course-card button {
+    width: 100%;
+  }
+}
+
+/*********************************************User My Courses*********************************************************/
+
+.your-courses {
+  margin-top: 150px;
+  margin-left: 400px; /* desktop sidebar */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 1200px;
+  margin-bottom: 50px;
+  transition: margin-left 0.3s;
+}
+
+.your-courses h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #1f2937;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.courses-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center; /* center all cards */
+}
+
+.course-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  width: 280px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.course-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.course-card p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.course-card h3 {
+  font-size: 17px;
+  color: #1f2937;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.course-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.course-card ul li {
+  background-color: #f3f4f6;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.course-card ul li:hover {
+  background-color: #e0e7ff;
+}
+.my-unenroll-btn {
+  display: block;
+  margin: 15px auto 0; /* center horizontally */
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 12px 0; /* vertical padding only */
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+
+  width: 150px; /* fixed width for all buttons */
+  text-align: center;
+}
+
+
+.my-unenroll-btn:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(200, 35, 51, 0.4);
+}
+
+.my-unenroll-btn:active {
+  background: #bd2130;
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(189, 33, 48, 0.4);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .your-courses {
+    margin-left: 50px;
+    max-width: 90%;
+  }
+
+  .course-card {
+    width: 45%; /* 2 cards per row */
+  }
+}
+
+@media (max-width: 768px) {
+  .your-courses {
+    margin-left: 20px;
+    margin-top: 80px;
+  }
+
+  .course-card {
+    width: 100%; /* 1 card per row */
+  }
+}
+
+@media (max-width: 480px) {
+  .your-courses {
+    margin-left: 10px;
+    margin-top: 60px;
+  }
+
+  .course-card h2 {
+    font-size: 18px;
+  }
+
+  .course-card p,
+  .course-card h3,
+  .course-card ul li {
+    font-size: 13px;
+  }
+
+  .my-unenroll-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/************************************ Course Form*****************************************************/
+/* Wrapper to provide margin for header and sidebar */
+.course-form-wrapper {
+  margin-top: 120px; /* space for fixed header */
+  margin-left: 220px; /* sidebar width */
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Container for the form */
+.course-form {
+  width: 550px;
+  margin-left: 400px;
+  margin-top: 130px;
+  margin-bottom: 100px;;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Smooth fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form heading */
+.course-form h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #1f2937;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* Input & textarea styles */
+.course-form input,
+.course-form select,
+.course-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f9fafb;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.course-form input:focus,
+.course-form select:focus,
+.course-form textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Section headings */
+.course-form h4 {
+  margin: 12px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* URL field container */
+.url-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.url-field input {
+  flex: 1;
+}
+
+/* Buttons */
+.course-form button {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.course-form button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.course-form button:active {
+  transform: translateY(0);
+}
+
+/* Error messages */
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: -8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .course-form-wrapper {
+    margin-left: 0;
+    margin-top: 100px;
+  }
+  .course-form {
+    width: 100%;
+    padding: 25px;
+  
+}
+/***********************User  Profile**********************/
+
+.user-profile-container {
+  margin: 130px auto 0 auto; /* centers horizontally */
+  max-width: 400px; /* optional, limits card width */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.user-profile-container h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 700;
+  text-align: center;
+}
+
+.user-profile-container h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Profile Card */
+.profile-card {
+  width: 400px;
+  max-width: 90%;
+  padding: 20px 25px;
+  background: #fff;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.profile-card p {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #555;
+}
+
+.profile-card strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Edit Profile Button */
+.user-editprofile {
+  margin-top: 25px;
+}
+
+.user-editprofile button {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+
+.user-editprofile button:hover {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 64, 175, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .user-profile-container {
+    margin-left: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-profile-container {
+    margin-left: 20px;
+    margin-top: 80px;
+  }
+
+  .profile-card {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .user-editprofile button {
+    padding: 10px 24px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-profile-container {
+    margin-left: 10px;
+    margin-top: 60px;
+  }
+
+  .profile-card {
+    padding: 12px;
+  }
+
+  .profile-card p {
+    font-size: 14px;
+  }
+
+  .user-editprofile button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+}
+
+/*-----------------------------User Edit Profile Container-----------------------------*/
+.user-edit-profile {
+  margin-top: 100px;
+  margin-left: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center content horizontally */
+  width: 400px;
+  padding: 25px;
+  background-color: #f9f9f9;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.user-edit-profile h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #1f2937;
+  font-weight: 700;
+  position: relative;
+}
+
+.user-edit-profile h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.profile-form {
+  width: 100%;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.profile-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #1f2937;
+}
+
+.profile-form input {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.password-input {
+  position: relative;
+}
+
+.password-input span {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+}
+
+.password-input span:hover {
+  color: #000;
+}
+
+.profile-edit-btn {
+  background-color: #3b82f6;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.profile-edit-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  transform: translateY(-2px);
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  margin-top: 100px;
+  font-size: 18px;
+  color: #555;
+}

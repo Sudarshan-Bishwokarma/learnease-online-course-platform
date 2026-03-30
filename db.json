@@ -1,0 +1,161 @@
+{
+  "courses": [
+    {
+      "id": "a935",
+      "name": "Normanlization",
+      "category": "Database",
+      "videoUrls": [
+        "https://www.youtube.com/"
+      ],
+      "pdfUrls": [
+        "https://www.youtube.com/"
+      ],
+      "description": "this is my normilazation",
+      "enrolledUsers": [
+        "roshan0@gmail.com",
+        "sujal@gmail.com",
+        "ashok@gmail.com"
+      ]
+    },
+    {
+      "id": "29ce",
+      "name": "Java",
+      "category": "Programming",
+      "videoUrls": [
+        "https://www.youtube.com/"
+      ],
+      "pdfUrls": [
+        "https://www.youtube.com/"
+      ],
+      "description": "this is java basic course",
+      "enrolledUsers": [
+        "baraldrashan0@gmail.com",
+        "roshan0@gmail.com",
+        "sujal@gmail.com",
+        "ashok@gmail.com"
+      ]
+    },
+    {
+      "id": "6d4c",
+      "name": "Agile Development",
+      "category": "Web Development",
+      "videoUrls": [
+        "https://www.youtube.com/"
+      ],
+      "pdfUrls": [
+        "https://www.youtube.com/"
+      ],
+      "description": " this is agile   course",
+      "enrolledUsers": [
+        "sujal@gmail.com",
+        "ashok@gmail.com"
+      ]
+    },
+    {
+      "id": "df85",
+      "name": "Software Construction",
+      "category": "Web Development",
+      "videoUrls": [
+        "https://www.youtube.com/"
+      ],
+      "pdfUrls": [
+        "https://www.youtube.com/"
+      ],
+      "description": "  software construction basic  course ",
+      "enrolledUsers": [
+        "ashok@gmail.com"
+      ]
+    },
+    {
+      "id": "3837",
+      "name": "Java script",
+      "category": "Programming",
+      "videoUrls": [
+        "https://www.youtube.com/"
+      ],
+      "pdfUrls": [
+        "https://www.youtube.com/",
+        "https://www.youtube.com/"
+      ],
+      "description": " this is    basic  course of  java script ",
+      "enrolledUsers": []
+    }
+  ],
+  "users": [
+    {
+      "id": "324b",
+      "name": "Sudarshan Bishwokarma",
+      "email": "baraldrashan0@gmail.com",
+      "password": "admin@1234",
+      "role": "admin",
+      "confirm_password": "admin@1234"
+    },
+    {
+      "id": "cac7",
+      "name": "Sujal ",
+      "email": "sujal@gmail.com",
+      "password": "sujal@6700",
+      "role": "user",
+      "enrolledCourses": [
+        "29ce",
+        "6d4c",
+        "a935"
+      ]
+    },
+    {
+      "id": "4754",
+      "name": "Ashok Timalsina",
+      "email": "ashok@gmail.com",
+      "password": "9389a9425a49bdedab7fe7c7a4ea51a799d2cc548c598d884e182b067722172b",
+      "role": "user",
+      "enrolledCourses": [
+        "a935",
+        "29ce",
+        "6d4c",
+        "df85"
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "message": "New course 'Normanlization' has been added!",
+      "isRead": true
+    },
+    {
+      "id": "2",
+      "message": "New course 'Java' has been added!",
+      "isRead": true
+    },
+    {
+      "id": "3",
+      "message": "New course 'dn' has been added!",
+      "isRead": true
+    },
+    {
+      "id": "99ae",
+      "message": "New course 'Dell' has been added!",
+      "isRead": true
+    },
+    {
+      "id": "ee5a",
+      "message": "New course 'Agile Development' has been added!",
+      "isRead": false
+    },
+    {
+      "id": "b5fb",
+      "message": "New course 'Software Construction' has been added!",
+      "isRead": false
+    },
+    {
+      "id": "5421",
+      "message": "New course 'Java script' has been added!",
+      "isRead": false
+    },
+    {
+      "id": "8fdb",
+      "message": "New course 'Normilazation' has been added!",
+      "isRead": false
+    }
+  ]
+}
