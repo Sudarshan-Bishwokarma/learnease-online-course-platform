@@ -86,9 +86,9 @@
       "id": "324b",
       "name": "Sudarshan Bishwokarma",
       "email": "baraldrashan0@gmail.com",
-      "password": "admin@1234",
-      "role": "admin",
-      "confirm_password": "admin@1234"
+      "password": "demo-password",
+      "role": "admin"
+      
     },
     {
       "id": "cac7",
